@@ -346,6 +346,7 @@ const ENTRIES = [
 /* Clip.Cafe scenes, checked against each clip's transcript */
 const CLIPS = {
   "Eric Dane":         {yarn:"ebc2c15a-7a64-4c04-a1e3-b518e623498d", note:"Eric Dane calls out the guys' fake Last Ship caps. From \u201cVeteran Guy\u201d (S16 E14)"},
+  "Barney Frank": {comb:"f2Hkoa", note:"Rush Limbaugh and John McCain unmask the mummy: \u201cIt's old man Barney Frank!\u201d From \u201cExcellence in Broadcasting\u201d (S9 E2)"},
   "Lee Majors":        {cafe:"427261", slug:"peter-i-didnt-say-that", note:"\u201cWomen are things.\u201d From \u201cRunning Mates\u201d (S2 E10)"},
   "Patrick Stewart":   {yt:"XX--ggBxu0o", note:"Stewie and the Next Generation crew. From \u201cNot All Dogs Go to Heaven\u201d (S7 E11)"},
   "George Wendt":      {yt:"M4XBJ33UvxI", note:"A Cheers gag featuring Norm"},
@@ -575,13 +576,13 @@ function card(en){
   body.append(qn);
 
   const cl=CLIPS[en.name];
-  const clipPage = cl ? (cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/"+cl.yarn : "https://clip.cafe/family-guy-1999/"+(cl.mp4||cl.slug)+"/") : null;
+  const clipPage = cl ? (cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/"+cl.yarn : cl.comb ? "https://comb.io/"+cl.comb : "https://clip.cafe/family-guy-1999/"+(cl.mp4||cl.slug)+"/") : null;
   if(cl && EMBED){
     const v=el("div","video");
-    if(cl.mp4){
+    if(cl.mp4||cl.comb){
       const vid=document.createElement("video");
       vid.controls=true; vid.preload="metadata"; vid.playsInline=true;
-      vid.src="https://clip.cafe/videos/"+cl.mp4+".mp4";
+      vid.src=cl.comb ? "https://comb.io/"+cl.comb+".mp4" : "https://clip.cafe/videos/"+cl.mp4+".mp4";
       vid.onerror=()=>{ v.remove(); };
       v.append(vid);
     } else {
