@@ -69,7 +69,7 @@
        border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;min-height:64px}
 
   .video{margin-top:14px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
-  .video iframe{width:100%;height:100%;border:0}
+  .video iframe,.video video{width:100%;height:100%;border:0;display:block;background:#000}
   .clipnote{margin-top:10px;font-size:13px;color:var(--muted)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;
@@ -155,12 +155,13 @@ const ENTRIES = [
 
 /* Clip.Cafe scenes, checked against each clip's transcript */
 const CLIPS = {
-  "Lee Majors":        {slug:"peter-i-didnt-say-that", id:"427261", note:"\u201cWomen are things.\u201d From \u201cRunning Mates\u201d (S2 E10)"},
-  "Adam West":         {slug:"mayor-west-have-lymphoma", note:"Mayor West's lymphoma diagnosis. From \u201cViewer Mail #1\u201d (S3 E21)"},
-  "Norm Macdonald":    {slug:"who-are-you-s213", note:"Death shows up at Peter's door. From \u201cDeath Is a Bitch\u201d (S2 E6)"},
-  "Phyllis Diller":    {slug:"thelma", note:"Thelma arrives with news. From \u201cMother Tucker\u201d (S5 E2)"},
-  "Charles Durning":   {slug:"my-heavens-son-are-okay", note:"Francis, the Popemobile driver. From \u201cHoly Crap\u201d (S2 E2)"},
-  "Frank Sinatra Jr.": {slug:"frank-there-are-mia-farrow", note:"From \u201cBrian Sings and Swings\u201d (S4 E19)"}
+  "Lee Majors":        {cafe:"427261", slug:"peter-i-didnt-say-that", note:"\u201cWomen are things.\u201d From \u201cRunning Mates\u201d (S2 E10)"},
+  "Adam West":         {yt:"x1QmaRAlBzU", note:"Family Guy's own 9-minute tribute montage of Mayor West"},
+  "Carrie Fisher":     {yt:"DC_4YtMio2g", note:"Peter's eulogy for Angela, the show's tribute to Fisher. From \u201cPawtucket Pete\u201d (S17 E9)"},
+  "Norm Macdonald":    {mp4:"who-are-you-s213", note:"Death shows up at Peter's door. From \u201cDeath Is a Bitch\u201d (S2 E6)"},
+  "Phyllis Diller":    {mp4:"thelma", note:"Thelma arrives with news. From \u201cMother Tucker\u201d (S5 E2)"},
+  "Charles Durning":   {mp4:"my-heavens-son-are-okay", note:"Francis, the Popemobile driver. From \u201cHoly Crap\u201d (S2 E2)"},
+  "Frank Sinatra Jr.": {mp4:"frank-there-are-mia-farrow", note:"From \u201cBrian Sings and Swings\u201d (S4 E19)"}
 };
 const EMBED = window.FGDW_EMBED === true; /* true only where the host allows outside video players */
 
@@ -212,16 +213,29 @@ function card(en){
   body.append(qn);
 
   const cl=CLIPS[en.name];
+  const clipPage = cl ? (cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : "https://clip.cafe/family-guy-1999/"+(cl.mp4||cl.slug)+"/") : null;
   if(cl && EMBED){
-    const v=el("div","video"); const f=document.createElement("iframe");
-    f.src="https://clip.cafe/e/"+(cl.id||cl.slug); f.loading="lazy"; f.allowFullscreen=true;
-    f.title=en.name+" on Family Guy"; v.append(f); body.append(v);
+    const v=el("div","video");
+    if(cl.mp4){
+      const vid=document.createElement("video");
+      vid.controls=true; vid.preload="metadata"; vid.playsInline=true;
+      vid.src="https://clip.cafe/videos/"+cl.mp4+".mp4";
+      vid.onerror=()=>{ v.remove(); };
+      v.append(vid);
+    } else {
+      const f=document.createElement("iframe");
+      f.src = cl.yt ? "https://www.youtube-nocookie.com/embed/"+cl.yt : "https://clip.cafe/e/"+cl.cafe;
+      f.loading="lazy"; f.allowFullscreen=true;
+      f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";
+      f.title=en.name+" on Family Guy"; v.append(f);
+    }
+    body.append(v);
   }
   if(cl) body.append(el("div","clipnote","\u25B6 Clip: "+cl.note));
 
   const act=el("div","actions");
-  const watch=el("a","btn primary", cl ? (EMBED?"Open on Clip.Cafe ↗":"▶ Watch the clip") : "▶ Find the scene");
-  watch.href= cl ? "https://clip.cafe/family-guy-1999/"+cl.slug+"/" : ytSearch(en);
+  const watch=el("a","btn primary", cl ? (EMBED?"Open clip in new tab ↗":"▶ Watch the clip") : "▶ Find the scene");
+  watch.href= cl ? clipPage : ytSearch(en);
   watch.target="_blank"; watch.rel="noopener noreferrer";
   const edit=el("button","btn", q?"Edit quip":"Add quip");
   const obit=el("a","btn","Obituary ↗");
