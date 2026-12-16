@@ -103,7 +103,7 @@
       <div class="stat"><b id="sCount">0</b><small>Departed</small></div>
       <div class="stat"><b id="sLatest">—</b><small>Most recent</small></div>
       <div class="stat"><b id="sClips">0</b><small>With clips</small></div>
-      <div class="stat"><b id="sQuips">0</b><small>With quips</small></div>
+      <div class="stat" style="display:none"><b id="sQuips">0</b><small>With quips</small></div>
       <div class="stat"><b id="sWatch">0</b><small>On watch</small></div>
     </div>
   </div>
@@ -123,7 +123,7 @@
 
 <footer>
   Unofficial fan archive. Not affiliated with FOX, Disney or the makers of Family Guy.<br>
-  Covers guest stars who voiced a role on the show. Quips you add are saved in this browser.
+  Covers guest stars who voiced a role on the show.
 </footer>
 
 <script>window.FGDW_EMBED=true;</script>
@@ -575,7 +575,8 @@ function card(en){
 
   const q=quipOf(en);
   const qn=el("div","quip"+(q?"":" empty"), q?q:"No quip yet. Hit “Add quip” to write one.");
-  body.append(qn);
+  const SHOW_QUIPS=false;
+  if(SHOW_QUIPS) body.append(qn);
 
   const cl=CLIPS[en.name];
   const clipPage = cl ? (cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/"+cl.yarn : cl.comb ? "https://comb.io/"+cl.comb : "https://clip.cafe/family-guy-1999/"+(cl.mp4||cl.slug)+"/") : null;
@@ -605,7 +606,7 @@ function card(en){
   const edit=el("button","btn", q?"Edit quip":"Add quip");
   const obit=el("a","btn","Obituary ↗");
   obit.href="https://en.wikipedia.org/wiki/"+en.wiki; obit.target="_blank"; obit.rel="noopener noreferrer";
-  act.append(watch,edit,obit);
+  act.append(watch,obit);
   body.append(act);
 
   edit.onclick=()=>{
