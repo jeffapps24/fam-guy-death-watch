@@ -591,7 +591,7 @@ function card(en){
       v.append(vid);
     } else {
       const f=document.createElement("iframe");
-      f.src = cl.yt ? "https://www.youtube-nocookie.com/embed/"+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/embed/"+cl.yarn+"?autoplay=false&responsive=true" : "https://clip.cafe/e/"+cl.cafe;
+      f.src = cl.yt ? "https://www.youtube-nocookie.com/embed/"+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/"+cl.yarn+"/embed?autoplay=false&responsive=true" : "https://clip.cafe/e/"+cl.cafe;
       f.loading="lazy"; f.allowFullscreen=true;
       f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";
       f.title=en.name+" on Family Guy"; v.append(f);
