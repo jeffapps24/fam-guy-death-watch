@@ -332,7 +332,7 @@ const ENTRIES = [
 const CLIPS = {
   "Eric Dane":         {yarn:"ebc2c15a-7a64-4c04-a1e3-b518e623498d", note:"Eric Dane calls out the guys' fake Last Ship caps. From \u201cVeteran Guy\u201d (S16 E14)"},
   "Barney Frank": {yt:"14yaZlaMtaQ", note:"Rush Limbaugh and John McCain unmask the mummy: \u201cIt's old man Barney Frank!\u201d From \u201cExcellence in Broadcasting\u201d (S9 E2)"},
-  "Shelley Duvall": {yarn:"a0df1015-8116-43f8-94a1-f8bf2bdcb3f9", note:"Peter is still bitter about meeting her: \u201cHi, I'm Shelley Duvall.\u201d From \u201cStewie Goes for a Drive\u201d (S10 E4)"},
+  "Shelley Duvall": {yt:"CrkgtnpKPaA", note:"Peter meets Shelley Duvall, full scene. From “Stewie Goes for a Drive” (S10 E4)"},
   "Jesse Jackson": {yarn:"88f5b813-69e3-4f7c-b134-90fd9e3656a0", note:"\u201cAnd Jesse Jackson!\u201d From Season 14, Episode 3"},
   "Danny Gans": {yarn:"7efde594-944a-48d4-ad64-de673b1e1d17", note:"\u201cDanny Gans, Entertainer of the Year.\u201d From \u201cThe Griffin Family History\u201d (S4 E27)"},
   "Martin Mull": {yarn:"d74c9657-6d60-4e4d-834c-4312a9bc9993", note:"“Neither is bleaching the hair on your upper lip, Martin Mull!” From “Lethal Weapons” (S3 E7)"},
@@ -494,7 +494,7 @@ const CLIPS = {
   "Gregg Allman": {yarn:"17bd7856-f194-4d0c-b330-c313e081f1c2", note:"\"Greg Allman, how did you handle it when life got you down?\" From \"Let's Go to the Hop\" (S2 E14)"},
   "Hugh Downs": {yarn:"6deba900-c3d5-40a9-b453-de1acee4e4ed", note:"\"I've got Hugh Downs up here.\" From \"The Kiss Seen Round the World\" (S3 E8)"},
   "Henry Kissinger": {yarn:"d767df34-5ef8-452f-b2b3-bdb2446a9608", note:"\"We now return to How Henry Kissinger Met Your Mother.\" From \"April in Quahog\" (S8 E16)"},
-  "James Gandolfini": {yarn:"f7668757-3e34-4359-a2bf-bf02a653181d", note:"\"More deserted than James Gandolfini's workout room.\" From \"Baby Not on Board\" (S7 E4)"},
+  "James Gandolfini": {yt:"92RkvT8wEd0", note:"“More deserted than James Gandolfini's workout room,” with the cutaway. From “Baby Not on Board” (S7 E4)"},
   "James Caan": {yarn:"4236df92-1bc3-41b7-90a0-13f34d701e85", note:"\"And James Caan.\" From \"Something, Something, Something, Dark Side\" (S8 E20)"},
   "Jimmy Carter": {yarn:"5277a431-ee8b-4121-9101-89b750854fea", note:"\"He wore a Jimmy Carter mask, like the robber in that Keanu Reeves movie.\" From \"Ready, Willing, and Disabled\" (S3 E15)"},
   "Joe Paterno": {yarn:"f7c48beb-9f05-4e24-ab55-00c540f550d0", note:"\"I played football for Coach Joe Paterno at Penn State.\" From \"Christmas Is Coming\" (S18 E9)"},
@@ -606,7 +606,8 @@ function card(en){
   const edit=el("button","btn", q?"Edit quip":"Add quip");
   const obit=el("a","btn","Obituary ↗");
   obit.href="https://en.wikipedia.org/wiki/"+en.wiki; obit.target="_blank"; obit.rel="noopener noreferrer";
-  act.append(watch,obit);
+  const full=el("a","btn","Full scene on YouTube ↗"); full.href=ytSearch({name:en.name,s:0}); full.target="_blank"; full.rel="noopener noreferrer";
+  if(cl && cl.yarn) act.append(watch,full,obit); else act.append(watch,obit);
   body.append(act);
 
   edit.onclick=()=>{
@@ -661,7 +662,8 @@ function watchCard(w){
   const act=el("div","actions"), open=el("a","btn primary","Open clip in new tab \u2197");
   open.href= cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : "https://getyarn.io/yarn-clip/"+cl.yarn; open.target="_blank"; open.rel="noopener noreferrer";
   const wk=el("a","btn","Wikipedia \u2197"); wk.href="https://en.wikipedia.org/wiki/"+w.wiki; wk.target="_blank"; wk.rel="noopener noreferrer";
-  act.append(open,wk); body.append(act);
+  if(cl.yarn){ const full=el("a","btn","Full scene on YouTube \u2197"); full.href=ytSearch({name:w.name,s:0}); full.target="_blank"; full.rel="noopener noreferrer"; act.append(open,full,wk); } else act.append(open,wk);
+  body.append(act);
   c.append(dt,body); return c;
 }
 function renderWatch(){
