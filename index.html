@@ -76,6 +76,11 @@
        padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font-family:inherit}
   .btn.primary{background:var(--gold);color:#16130a;border-color:var(--gold)}
   .btn:hover{filter:brightness(1.12)}
+  .tabs{display:flex;gap:6px;margin-right:4px}
+  .tab{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .tab.on{background:var(--red);border-color:var(--red);color:#fff}
+  .badge.watch{background:rgba(233,196,106,.14);color:var(--gold)}
+  .intro{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.6}
   .empty-state{text-align:center;color:var(--muted);padding:60px 0}
   footer{text-align:center;color:#6d6b74;font-size:12px;padding:30px 20px 50px;border-top:1px solid var(--line);line-height:1.7}
 
@@ -99,11 +104,13 @@
       <div class="stat"><b id="sLatest">—</b><small>Most recent</small></div>
       <div class="stat"><b id="sClips">0</b><small>With clips</small></div>
       <div class="stat"><b id="sQuips">0</b><small>With quips</small></div>
+      <div class="stat"><b id="sWatch">0</b><small>On watch</small></div>
     </div>
   </div>
 </header>
 
 <div class="bar"><div class="bar-in">
+  <div class="tabs"><button class="tab on" id="tDead">Departed</button><button class="tab" id="tWatch">Watch list</button></div>
   <input type="search" id="q" placeholder="Search names, episodes, characters…" aria-label="Search">
   <select id="sort" aria-label="Sort">
     <option value="new">Newest deaths first</option>
@@ -616,7 +623,57 @@ function card(en){
   return c;
 }
 
+/* Watch list: living Family Guy-connected celebrities who are 80+ or have a publicly disclosed serious condition. Checked Dec 2026. */
+const WATCH = [
+  {name:"Dick Van Dyke", born:"1925-12-13", why:"Turned 101 on December 13, 2026.", ep:"And Then There Were Fewer", s:9, e:1, role:"Name-checked in the murder-mystery premiere.", wiki:"Dick_Van_Dyke", clip:{yarn:"94fdeb73-2397-48b0-8bf7-7e4c1c29158d", note:"\u201cOh, uh, uh, that's Dick Van Dyke.\u201d From \u201cAnd Then There Were Fewer\u201d (S9 E1)"}},
+  {name:"Mel Brooks", born:"1926-06-28", why:"Turned 100 in June 2026.", ep:"The King Is Dead", s:2, e:7, role:"Credited alongside Andrew Lloyd Webber as a musical-theater great.", wiki:"Mel_Brooks", clip:{yarn:"51448de8-afdf-463a-a1fc-a025617c7325", note:"\u201cAndrew Lloyd Webber and, of course, Mel Brooks.\u201d From \u201cThe King Is Dead\u201d (S2 E7)"}},
+  {name:"Clint Eastwood", born:"1930-05-31", why:"96, and retired from film in 2026, according to his son.", ep:"Herpe, the Love Sore", s:12, e:16, role:"A Western cutaway that goes somewhere Josey Wales never did.", wiki:"Clint_Eastwood", clip:{yarn:"4640fdc4-0d5c-4b40-83a5-4ae74f4b31fa", note:"\u201cEw! What's Clint Eastwood doing with that Indian chief?\u201d From \u201cHerpe, the Love Sore\u201d (S12 E16)"}},
+  {name:"William Shatner", born:"1931-03-22", why:"95, and revealed in 2026 that he had beaten stage 4 cancer.", ep:"I Never Met the Dead Man", s:1, e:2, role:"Peter ran him over while driving.", wiki:"William_Shatner", clip:{yarn:"89c7a978-8254-49ee-b664-301d1b392643", note:"\u201cHi. I'm William Shatner. My car broke down...\u201d From \u201cI Never Met the Dead Man\u201d (S1 E2)"}},
+  {name:"Jack Nicholson", born:"1937-04-22", why:"89, and rarely seen in public.", ep:"Brian Does Hollywood", s:3, e:2, role:"Left Brian a voicemail.", wiki:"Jack_Nicholson", clip:{yarn:"ff27fe98-6ae6-40a2-b6db-1c126d85ffb5", note:"\u201cThis is a message for Brian. This is Jack Nicholson.\u201d From \u201cBrian Does Hollywood\u201d (S3 E2)"}},
+  {name:"Morgan Freeman", born:"1937-06-01", why:"89, and says he won't retire.", ep:"Ready, Willing, and Disabled", s:3, e:15, role:"The answer to who the teenagers like.", wiki:"Morgan_Freeman", clip:{yarn:"f75e2e87-81da-48c0-a294-691d3ce08e0e", note:"\u201cWho the devil do the teenagers like? Morgan Freeman.\u201d From \u201cReady, Willing, and Disabled\u201d (S3 E15)"}},
+  {name:"Paul McCartney", born:"1942-06-18", why:"84, and still touring.", ep:"A Fistful of Meg", s:13, e:2, role:"His neck became an insult.", wiki:"Paul_McCartney", clip:{yarn:"b278f781-753c-44c3-9164-c90d44526ea1", note:"\u201cYour whole body looks like Paul McCartney's neck.\u201d From Season 13, Episode 2"}},
+  {name:"Harrison Ford", born:"1942-07-13", why:"84, and says he'll retire \u201cwhen I'm gone.\u201d", ep:"Turban Cowboy", s:11, e:15, role:"\u201cGet off my plane!\u201d", wiki:"Harrison_Ford", clip:{yarn:"4c096817-c386-4dc0-9b19-a71ad68f8c1d", note:"\u201cGet off my plane!\u201d From \u201cTurban Cowboy\u201d (S11 E15)"}},
+  {name:"Bruce Willis", born:"1955-03-19", why:"Has frontotemporal dementia, disclosed by his family in 2023.", ep:"Chap Stewie", s:12, e:21, role:"Mistaken identity, Bruce Willis edition.", wiki:"Bruce_Willis", clip:{yarn:"1da6c5ce-ce1b-4495-a5a2-c33c4c431769", note:"\u201cThey think I'm Bruce Willis.\u201d From \u201cChap Stewie\u201d (S12 E21)"}},
+  {name:"Michael J. Fox", born:"1961-06-09", why:"Has lived with Parkinson's disease since his 1991 diagnosis.", ep:"Long John Peter", s:6, e:12, role:"Name-checked over a doomed Zorro remake.", wiki:"Michael_J._Fox", clip:{yarn:"0c8778b8-9025-424f-8a1b-f038f7212f6e", note:"\u201c...when they cast Michael J. Fox in that Zorro remake.\u201d From \u201cLong John Peter\u201d (S6 E12)"}}
+];
+let mode="dead";
+const ageNow=b=>{const t=new Date(),p=parse(b);let a=t.getFullYear()-p.y; if(t.getMonth()+1<p.m||(t.getMonth()+1===p.m&&t.getDate()<p.d))a--; return a;};
+function watchCard(w){
+  const a=ageNow(w.born), c=el("article","card");
+  const dt=el("div","date"); dt.append(el("div","m","Age"), el("div","d",String(a)), el("div","y","Born "+parse(w.born).y));
+  const body=el("div","body"), top=el("div","top"), who=el("div");
+  who.append(el("h3","name",w.name), el("div","life",w.why));
+  top.append(who, el("span","badge watch", a>=80?"80+":"Health"));
+  body.append(top);
+  const fg=el("div","fg"); fg.append(el("div","lbl","The Family Guy connection"), el("div","ep",epLabel(w)), el("div","role",w.role)); body.append(fg);
+  const cl=w.clip;
+  if(EMBED){ const v=el("div","video"), f=document.createElement("iframe");
+    f.src= cl.yt ? "https://www.youtube-nocookie.com/embed/"+cl.yt : "https://getyarn.io/yarn-clip/"+cl.yarn+"/embed?autoplay=false&responsive=true";
+    f.loading="lazy"; f.allowFullscreen=true; f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture"; f.title=w.name+" on Family Guy";
+    v.append(f); body.append(v); }
+  body.append(el("div","clipnote","\u25B6 Clip: "+cl.note));
+  const act=el("div","actions"), open=el("a","btn primary","Open clip in new tab \u2197");
+  open.href= cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : "https://getyarn.io/yarn-clip/"+cl.yarn; open.target="_blank"; open.rel="noopener noreferrer";
+  const wk=el("a","btn","Wikipedia \u2197"); wk.href="https://en.wikipedia.org/wiki/"+w.wiki; wk.target="_blank"; wk.rel="noopener noreferrer";
+  act.append(open,wk); body.append(act);
+  c.append(dt,body); return c;
+}
+function renderWatch(){
+  const term=$("q").value.trim().toLowerCase(), feed=$("feed"); feed.textContent="";
+  feed.append(el("p","intro","Still with us: Family Guy-connected celebrities who are 80 or older, or who have a publicly disclosed serious health condition. Oldest first."));
+  const list=WATCH.filter(w=>!term||[w.name,w.ep,w.role,w.why].join(" ").toLowerCase().includes(term)).sort((a,b)=>a.born.localeCompare(b.born));
+  if(!list.length) feed.append(el("div","empty-state","Nobody matches that."));
+  list.forEach(w=>feed.append(watchCard(w)));
+}
+function setMode(m){
+  mode=m; $("tDead").classList.toggle("on",m==="dead"); $("tWatch").classList.toggle("on",m==="watch");
+  $("sort").style.display=$("decades").style.display= m==="dead"?"":"none";
+  $("q").placeholder= m==="dead" ? "Search names, episodes, characters\u2026" : "Search the watch list\u2026";
+  render();
+}
+
 function render(){
+  if(mode==="watch"){ renderWatch(); $("sWatch").textContent=WATCH.length; return; }
   const term=$("q").value.trim().toLowerCase();
   const dir=$("sort").value;
   let list=ENTRIES.filter(en=>{
@@ -644,10 +701,12 @@ function render(){
   $("sLatest").textContent=latest.name.split(" ").slice(-1)[0];
   $("sClips").textContent=ENTRIES.filter(e=>CLIPS[e.name]).length;
   $("sQuips").textContent=ENTRIES.filter(e=>quipOf(e)).length;
+  $("sWatch").textContent=WATCH.length;
 }
 
 $("q").addEventListener("input",render);
 $("sort").addEventListener("change",render);
+$("tDead").onclick=()=>setMode("dead"); $("tWatch").onclick=()=>setMode("watch");
 buildDecades(); render();
 </script>
 </body>
