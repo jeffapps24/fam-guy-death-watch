@@ -623,7 +623,7 @@ function card(en){
   return c;
 }
 
-/* Watch list: living Family Guy-connected celebrities who are 80+ or have a publicly disclosed serious condition. Checked Dec 2026. */
+/* Watch list: living Family Guy-connected celebrities who are 80+ or have a publicly known drug or health issue. Checked Dec 2026. */
 const WATCH = [
   {name:"Dick Van Dyke", born:"1925-12-13", why:"Turned 101 on December 13, 2026.", ep:"And Then There Were Fewer", s:9, e:1, role:"Name-checked in the murder-mystery premiere.", wiki:"Dick_Van_Dyke", clip:{yarn:"94fdeb73-2397-48b0-8bf7-7e4c1c29158d", note:"\u201cOh, uh, uh, that's Dick Van Dyke.\u201d From \u201cAnd Then There Were Fewer\u201d (S9 E1)"}},
   {name:"Mel Brooks", born:"1926-06-28", why:"Turned 100 in June 2026.", ep:"The King Is Dead", s:2, e:7, role:"Credited alongside Andrew Lloyd Webber as a musical-theater great.", wiki:"Mel_Brooks", clip:{yarn:"51448de8-afdf-463a-a1fc-a025617c7325", note:"\u201cAndrew Lloyd Webber and, of course, Mel Brooks.\u201d From \u201cThe King Is Dead\u201d (S2 E7)"}},
@@ -634,16 +634,21 @@ const WATCH = [
   {name:"Paul McCartney", born:"1942-06-18", why:"84, and still touring.", ep:"A Fistful of Meg", s:13, e:2, role:"His neck became an insult.", wiki:"Paul_McCartney", clip:{yarn:"b278f781-753c-44c3-9164-c90d44526ea1", note:"\u201cYour whole body looks like Paul McCartney's neck.\u201d From Season 13, Episode 2"}},
   {name:"Harrison Ford", born:"1942-07-13", why:"84, and says he'll retire \u201cwhen I'm gone.\u201d", ep:"Turban Cowboy", s:11, e:15, role:"\u201cGet off my plane!\u201d", wiki:"Harrison_Ford", clip:{yarn:"4c096817-c386-4dc0-9b19-a71ad68f8c1d", note:"\u201cGet off my plane!\u201d From \u201cTurban Cowboy\u201d (S11 E15)"}},
   {name:"Bruce Willis", born:"1955-03-19", why:"Has frontotemporal dementia, disclosed by his family in 2023.", ep:"Chap Stewie", s:12, e:21, role:"Mistaken identity, Bruce Willis edition.", wiki:"Bruce_Willis", clip:{yarn:"1da6c5ce-ce1b-4495-a5a2-c33c4c431769", note:"\u201cThey think I'm Bruce Willis.\u201d From \u201cChap Stewie\u201d (S12 E21)"}},
-  {name:"Michael J. Fox", born:"1961-06-09", why:"Has lived with Parkinson's disease since his 1991 diagnosis.", ep:"Long John Peter", s:6, e:12, role:"Name-checked over a doomed Zorro remake.", wiki:"Michael_J._Fox", clip:{yarn:"0c8778b8-9025-424f-8a1b-f038f7212f6e", note:"\u201c...when they cast Michael J. Fox in that Zorro remake.\u201d From \u201cLong John Peter\u201d (S6 E12)"}}
-];
-let mode="dead";
+  {name:"Michael J. Fox", born:"1961-06-09", why:"Has lived with Parkinson's disease since his 1991 diagnosis.", ep:"Long John Peter", s:6, e:12, role:"Name-checked over a doomed Zorro remake.", wiki:"Michael_J._Fox", clip:{yarn:"0c8778b8-9025-424f-8a1b-f038f7212f6e", note:"\u201c...when they cast Michael J. Fox in that Zorro remake.\u201d From \u201cLong John Peter\u201d (S6 E12)"}},
+  {name:"Keith Richards", born:"1943-12-18", tag:"Drugs", why:"Rock's most famous survivor of heavy drug use. Arthritis kept the Stones off the road in 2026.", ep:"Death Lives", s:3, e:6, role:"Peter questions Death's priorities.", wiki:"Keith_Richards", clip:{yarn:"bf2feaaf-a346-4a29-86b9-03418d1f39ff", note:"\u201cSure you're not supposed to get Keith Richards?\u201d From \u201cDeath Lives\u201d (S3 E6)"}},
+  {name:"Gary Busey", born:"1944-06-29", tag:"Drugs", why:"Brain injury from a 1988 motorcycle crash, a past cocaine addiction, and reported health decline.", ep:"Prick Up Your Ears", s:5, e:6, role:"Peter does his Gary Busey.", wiki:"Gary_Busey", clip:{yarn:"11e3f83d-2564-4537-b46d-984862be171b", note:"\u201cBrian, Brian, look, I'm Gary Busey.\u201d From \u201cPrick Up Your Ears\u201d (S5 E6)"}},
+  {name:"Mel Gibson", born:"1956-01-03", tag:"Drugs", why:"Has spoken publicly about his alcoholism.", ep:"North by North Quahog", s:4, e:1, role:"Peter and Lois crash his hotel room, and he hunts them down.", wiki:"Mel_Gibson", clip:{yarn:"82678878-b10b-4c0d-8ac1-5da6f5c65190", note:"\u201cYou were fantasizing about Mel Gibson.\u201d From \u201cNorth by North Quahog\u201d (S4 E1)"}},
+  {name:"Charlie Sheen", born:"1965-09-03", tag:"Drugs", why:"Disclosed he is HIV-positive in 2015, after years of well-publicized drug and alcohol abuse. Sober since 2017.", ep:"Peter's Got Woods", s:4, e:11, role:"\u201cThe guy from Platoon.\u201d", wiki:"Charlie_Sheen", clip:{yarn:"6f2a2e1a-808a-4d2a-a6b8-98b6f06fb964", note:"\u201cThe guy from Platoon?\u201d \u201cCharlie Sheen.\u201d From \u201cPeter's Got Woods\u201d (S4 E11)"}},
+  {name:"Celine Dion", born:"1968-03-30", tag:"Health", why:"Has stiff-person syndrome, a rare neurological disorder diagnosed in 2022.", ep:"I Take Thee, Quagmire", s:4, e:21, role:"Peter has tickets.", wiki:"C%C3%A9line_Dion", clip:{yarn:"1de148ef-2b6b-4b59-84ec-adacb4174495", note:"\u201cI got to go. I got tickets to Celine Dion.\u201d From \u201cI Take Thee, Quagmire\u201d (S4 E21)"}},
+  {name:"Lindsay Lohan", born:"1986-07-02", tag:"Drugs", why:"Went through multiple rehab stints for substance abuse in the late 2000s.", ep:"The Father, the Son, and the Holy Fonz", s:4, e:18, role:"Demonstrates the crab walk.", wiki:"Lindsay_Lohan", clip:{yarn:"59b84899-47ae-432d-8188-493896fa048b", note:"\u201cHi, I'm Lindsay Lohan. This is how a crab walks.\u201d From \u201cThe Father, the Son, and the Holy Fonz\u201d (S4 E18)"}}
+];let mode="dead";
 const ageNow=b=>{const t=new Date(),p=parse(b);let a=t.getFullYear()-p.y; if(t.getMonth()+1<p.m||(t.getMonth()+1===p.m&&t.getDate()<p.d))a--; return a;};
 function watchCard(w){
   const a=ageNow(w.born), c=el("article","card");
   const dt=el("div","date"); dt.append(el("div","m","Age"), el("div","d",String(a)), el("div","y","Born "+parse(w.born).y));
   const body=el("div","body"), top=el("div","top"), who=el("div");
   who.append(el("h3","name",w.name), el("div","life",w.why));
-  top.append(who, el("span","badge watch", a>=80?"80+":"Health"));
+  top.append(who, el("span","badge watch", w.tag || (a>=80?"80+":"Health")));
   body.append(top);
   const fg=el("div","fg"); fg.append(el("div","lbl","The Family Guy connection"), el("div","ep",epLabel(w)), el("div","role",w.role)); body.append(fg);
   const cl=w.clip;
@@ -660,7 +665,7 @@ function watchCard(w){
 }
 function renderWatch(){
   const term=$("q").value.trim().toLowerCase(), feed=$("feed"); feed.textContent="";
-  feed.append(el("p","intro","Still with us: Family Guy-connected celebrities who are 80 or older, or who have a publicly disclosed serious health condition. Oldest first."));
+  feed.append(el("p","intro","Still with us: Family Guy-connected celebrities who are 80 or older, or who have a publicly known drug or health issue. Oldest first."));
   const list=WATCH.filter(w=>!term||[w.name,w.ep,w.role,w.why].join(" ").toLowerCase().includes(term)).sort((a,b)=>a.born.localeCompare(b.born));
   if(!list.length) feed.append(el("div","empty-state","Nobody matches that."));
   list.forEach(w=>feed.append(watchCard(w)));
