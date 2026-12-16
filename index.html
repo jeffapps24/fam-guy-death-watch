@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Family Guy Death Watch</title>
+<meta name="claude:search" content="A dark-themed fan archive of celebrities who guest-starred on Family Guy and have since died, newest first. Each card shows the death date, the episode and role, a quip you can write, and a link to find the scene. Search, sort and filter by decade. Like an obituary feed or celebrity death tracker.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#16161a; --panel2:#1d1d22; --line:#2a2a31;
+    --ink:#f2f0ea; --muted:#9a98a3; --gold:#e9c46a; --red:#e2554b; --green:#3f8f5a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+  a{color:inherit}
+  header{border-bottom:1px solid var(--line);background:
+    radial-gradient(1200px 300px at 50% -80px,#2b2516 0%,transparent 70%)}
+  .mast{max-width:980px;margin:0 auto;padding:44px 20px 26px;text-align:center}
+  .kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
+     font-size:clamp(44px,9vw,92px);line-height:.92;margin:12px 0 10px;color:var(--gold)}
+  h1 span{color:var(--ink)}
+  .tag{font-family:'Playfair Display',serif;font-style:italic;color:#cfcbbf;font-size:clamp(16px,2.4vw,20px);margin:0}
+  .stats{display:flex;justify-content:center;gap:28px;margin-top:22px;flex-wrap:wrap}
+  .stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--ink)}
+  .stat small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  .bar{position:sticky;top:0;z-index:5;background:rgba(13,13,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=search],select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+     border-radius:10px;padding:11px 13px;font:inherit;font-size:15px}
+  input[type=search]{flex:1;min-width:200px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+        padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#16130a;font-weight:600}
+
+  main{max-width:980px;margin:0 auto;padding:26px 20px 60px}
+  .yearhead{display:flex;align-items:center;gap:14px;margin:34px 0 14px}
+  .yearhead h2{font-family:Anton,sans-serif;font-weight:400;font-size:34px;margin:0;color:var(--ink)}
+  .yearhead hr{flex:1;border:0;border-top:1px solid var(--line)}
+  .yearhead span{color:var(--muted);font-size:13px}
+
+  .card{display:grid;grid-template-columns:120px 1fr;gap:0;background:var(--panel);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden;margin-bottom:16px}
+  .date{background:var(--panel2);border-right:1px solid var(--line);padding:18px 10px;text-align:center;
+        display:flex;flex-direction:column;justify-content:center}
+  .date .m{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .date .d{font-family:Anton,sans-serif;font-size:44px;line-height:1;margin:4px 0}
+  .date .y{font-size:13px;color:var(--muted)}
+  .body{padding:20px 22px}
+  .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin:0;line-height:1.15}
+  .life{color:var(--muted);font-size:13px;margin-top:4px}
+  .badge{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+         padding:5px 9px;border-radius:6px;background:rgba(226,85,75,.14);color:var(--red);white-space:nowrap}
+  .fg{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(233,196,106,.06);border-radius:0 10px 10px 0}
+  .fg .lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .fg .ep{font-weight:600;margin-top:4px}
+  .fg .role{color:#cfcbbf;font-size:14px;margin-top:2px}
+
+  .quip{margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;line-height:1.35;color:var(--ink)}
+  .quip.empty{font-family:Inter,sans-serif;font-style:normal;font-size:14px;color:var(--muted)}
+  .quip-edit{width:100%;margin-top:12px;background:var(--panel2);border:1px solid var(--gold);color:var(--ink);
+       border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;min-height:64px}
+
+  .video{margin-top:14px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+  .video iframe{width:100%;height:100%;border:0}
+  .clipnote{margin-top:10px;font-size:13px;color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;
+       padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--gold);color:#16130a;border-color:var(--gold)}
+  .btn:hover{filter:brightness(1.12)}
+  .empty-state{text-align:center;color:var(--muted);padding:60px 0}
+  footer{text-align:center;color:#6d6b74;font-size:12px;padding:30px 20px 50px;border-top:1px solid var(--line);line-height:1.7}
+
+  @media (max-width:600px){
+    .card{grid-template-columns:1fr}
+    .date{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;gap:10px;align-items:baseline;justify-content:flex-start;padding:12px 18px}
+    .date .d{font-size:26px}
+    .body{padding:16px 18px}
+    .name{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="kicker">Quahog's unofficial obituary desk</div>
+    <h1>FAMILY GUY <span>DEATH WATCH</span></h1>
+    <p class="tag">They made the cutaway. Now they've made the obituary.</p>
+    <div class="stats">
+      <div class="stat"><b id="sCount">0</b><small>Departed</small></div>
+      <div class="stat"><b id="sLatest">—</b><small>Most recent</small></div>
+      <div class="stat"><b id="sClips">0</b><small>With clips</small></div>
+      <div class="stat"><b id="sQuips">0</b><small>With quips</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar"><div class="bar-in">
+  <input type="search" id="q" placeholder="Search names, episodes, characters…" aria-label="Search">
+  <select id="sort" aria-label="Sort">
+    <option value="new">Newest deaths first</option>
+    <option value="old">Oldest deaths first</option>
+  </select>
+  <div class="chips" id="decades"></div>
+</div></div>
+
+<main id="feed"></main>
+
+<footer>
+  Unofficial fan archive. Not affiliated with FOX, Disney or the makers of Family Guy.<br>
+  Covers guest stars who voiced a role on the show. Quips you add are saved in this browser.
+</footer>
+
+<script>window.FGDW_EMBED=true;</script>
+<script>
+/* Each entry: name, born, died (YYYY-MM-DD), age, ep title, season, episode, role, quip, clip (YouTube video id, optional), wiki slug */
+const ENTRIES = [
+  {name:"Lee Majors", born:"1939-04-23", died:"2026-12-12", age:87, ep:"Running Mates", s:2, e:10, role:"Himself, in a vintage classroom film", quip:"Gentlemen, we can rebuild him. Actually, never mind.", wiki:"Lee_Majors"},
+  {name:"Patrick Stewart", born:"1940-07-13", died:"2026-10-28", age:86, ep:"Not All Dogs Go to Heaven", s:7, e:11, role:"Himself, with the Next Generation crew. Also narrated \"Vestigial Peter\" (S12 E2).", quip:"He boldly went where everyone eventually goes.", wiki:"Patrick_Stewart"},
+  {name:"George Wendt", born:"1948-10-17", died:"2025-05-20", age:76, ep:"Three Kings", s:7, e:15, role:"Norm Peterson (also in \"Road to Rupert\", S5 E9)", wiki:"George_Wendt"},
+  {name:"Louis Gossett Jr.", born:"1936-05-27", died:"2024-03-29", age:87, ep:"Saving Private Brian", s:5, e:4, role:"Himself", wiki:"Louis_Gossett_Jr."},
+  {name:"Bob Barker", born:"1923-12-12", died:"2023-08-26", age:99, ep:"Screwed the Pooch", s:3, e:13, role:"Himself (also \"Tales of a Third Grade Nothing\", S7 E6)", quip:"The price of his coffin was $2,499. He would've guessed $2,500 and lost.", wiki:"Bob_Barker"},
+  {name:"Tony Sirico", born:"1942-07-29", died:"2022-07-08", age:79, ep:"Life of Brian", s:12, e:6, role:"Vinny, the Griffins' replacement dog", quip:"Paulie Walnuts finally got whacked, and nobody had to split the envelope.", wiki:"Tony_Sirico"},
+  {name:"Ray Liotta", born:"1954-12-18", died:"2022-05-26", age:67, ep:"Brian Does Hollywood", s:3, e:2, role:"Zack", wiki:"Ray_Liotta"},
+  {name:"Gilbert Gottfried", born:"1955-02-28", died:"2022-04-12", age:67, ep:"No Chris Left Behind", s:5, e:16, role:"Guest voice (also \"Big Trouble in Little Quahog\", S17 E4)", wiki:"Gilbert_Gottfried"},
+  {name:"Betty White", born:"1922-01-17", died:"2021-12-31", age:99, ep:"Peterotica", s:4, e:24, role:"Herself", wiki:"Betty_White"},
+  {name:"Norm Macdonald", born:"1959-10-17", died:"2021-09-14", age:61, ep:"Death Is a Bitch", s:2, e:6, role:"Death (uncredited). Also himself in \"Don't Be a Dickens at Christmas\".", wiki:"Norm_Macdonald"},
+  {name:"Ed Asner", born:"1929-11-15", died:"2021-08-29", age:91, ep:"One If by Clam, Two If by Sea", s:3, e:4, role:"Brown-haired prisoner", wiki:"Ed_Asner"},
+  {name:"Rush Limbaugh", born:"1951-01-12", died:"2021-02-17", age:70, ep:"Excellence in Broadcasting", s:9, e:2, role:"Himself", wiki:"Rush_Limbaugh"},
+  {name:"Alex Trebek", born:"1940-07-22", died:"2020-11-08", age:80, ep:"I Take Thee Quagmire", s:4, e:21, role:"Himself", wiki:"Alex_Trebek"},
+  {name:"Regis Philbin", born:"1931-08-25", died:"2020-07-24", age:88, ep:"Family Guy Viewer Mail #1", s:3, e:21, role:"Himself", wiki:"Regis_Philbin"},
+  {name:"Fred Willard", born:"1933-09-18", died:"2020-05-15", age:86, ep:"From Method to Madness", s:3, e:18, role:"Dave Campbell", wiki:"Fred_Willard"},
+  {name:"Luke Perry", born:"1966-10-11", died:"2019-03-04", age:52, ep:"The Story on Page One", s:2, e:19, role:"Himself", wiki:"Luke_Perry"},
+  {name:"Carol Channing", born:"1921-01-31", died:"2019-01-15", age:97, ep:"Patriot Games", s:4, e:20, role:"Herself", wiki:"Carol_Channing"},
+  {name:"Hugh Hefner", born:"1926-04-09", died:"2017-09-27", age:91, ep:"Airport '07", s:5, e:12, role:"Himself", wiki:"Hugh_Hefner"},
+  {name:"Adam West", born:"1928-09-19", died:"2017-06-09", age:88, ep:"Fifteen Minutes of Shame", s:2, e:12, role:"Mayor Adam West, a fictional version of himself, in more than 100 episodes (first appearance)", quip:"Gotham can turn off the Bat-Signal. He's not coming.", wiki:"Adam_West"},
+  {name:"Carrie Fisher", born:"1956-10-21", died:"2016-12-27", age:60, ep:"Whistle While Your Wife Works", s:5, e:5, role:"Angela, Peter's boss at the brewery (recurring)", quip:"Apparently, becoming one with the Force wasn't a metaphor.", wiki:"Carrie_Fisher"},
+  {name:"Frank Sinatra Jr.", born:"1944-01-10", died:"2016-03-16", age:72, ep:"Brian Sings and Swings", s:4, e:19, role:"Himself", wiki:"Frank_Sinatra_Jr."},
+  {name:"Robert Loggia", born:"1930-01-03", died:"2015-12-04", age:85, ep:"Call Girl", s:11, e:14, role:"Himself", wiki:"Robert_Loggia"},
+  {name:"Lauren Bacall", born:"1924-09-16", died:"2014-08-12", age:89, ep:"Mom's the Word", s:12, e:12, role:"Evelyn, a friend of Peter's mom", wiki:"Lauren_Bacall"},
+  {name:"Charles Durning", born:"1923-02-28", died:"2012-12-24", age:89, ep:"Holy Crap", s:2, e:2, role:"Francis Griffin, Peter's stepfather (recurring)", wiki:"Charles_Durning"},
+  {name:"Michael Clarke Duncan", born:"1957-12-10", died:"2012-09-03", age:54, ep:"Ratings Guy", s:11, e:2, role:"Guest voice", wiki:"Michael_Clarke_Duncan"},
+  {name:"Phyllis Diller", born:"1917-07-17", died:"2012-08-20", age:95, ep:"Mother Tucker", s:5, e:2, role:"Thelma Griffin, Peter's mother (recurring)", wiki:"Phyllis_Diller"},
+  {name:"Leslie Nielsen", born:"1926-02-11", died:"2010-11-28", age:84, ep:"Blue Harvest", s:6, e:1, role:"Dr. Rumack", wiki:"Leslie_Nielsen"},
+  {name:"Ricardo Montalbán", born:"1920-11-25", died:"2009-01-14", age:88, ep:"McStroke", s:6, e:8, role:"The Cow", wiki:"Ricardo_Montalb%C3%A1n"}
+];
+
+/* Clip.Cafe scenes, checked against each clip's transcript */
+const CLIPS = {
+  "Lee Majors":        {slug:"peter-i-didnt-say-that", id:"427261", note:"\u201cWomen are things.\u201d From \u201cRunning Mates\u201d (S2 E10)"},
+  "Adam West":         {slug:"mayor-west-have-lymphoma", note:"Mayor West's lymphoma diagnosis. From \u201cViewer Mail #1\u201d (S3 E21)"},
+  "Norm Macdonald":    {slug:"who-are-you-s213", note:"Death shows up at Peter's door. From \u201cDeath Is a Bitch\u201d (S2 E6)"},
+  "Phyllis Diller":    {slug:"thelma", note:"Thelma arrives with news. From \u201cMother Tucker\u201d (S5 E2)"},
+  "Charles Durning":   {slug:"my-heavens-son-are-okay", note:"Francis, the Popemobile driver. From \u201cHoly Crap\u201d (S2 E2)"},
+  "Frank Sinatra Jr.": {slug:"frank-there-are-mia-farrow", note:"From \u201cBrian Sings and Swings\u201d (S4 E19)"}
+};
+const EMBED = window.FGDW_EMBED === true; /* true only where the host allows outside video players */
+
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const LS_KEY="fgdw-quips-v1";
+let saved={}; try{ saved=JSON.parse(localStorage.getItem(LS_KEY)||"{}") }catch(e){ saved={} }
+const persist=()=>{ try{ localStorage.setItem(LS_KEY,JSON.stringify(saved)) }catch(e){} };
+const quipOf=en=> (saved[en.name]!==undefined ? saved[en.name] : (en.quip||""));
+
+let decade="all";
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n;};
+const parse=d=>{const [y,m,dd]=d.split("-").map(Number); return {y,m,d:dd};};
+const longDate=d=>{const p=parse(d); return MONTHS[p.m-1]+" "+p.d+", "+p.y;};
+const epLabel=en=> en.s ? `S${en.s} E${en.e} · "${en.ep}"` : en.ep;
+const ytSearch=en=>"https://www.youtube.com/results?search_query="+encodeURIComponent(`Family Guy ${en.name} ${en.s?en.ep:""}`.trim());
+const isNew=en=>{const days=(Date.now()-new Date(en.died+"T12:00:00").getTime())/864e5; return days<=60;};
+
+function buildDecades(){
+  const decs=[...new Set(ENTRIES.map(e=>Math.floor(parse(e.died).y/10)*10))].sort((a,b)=>b-a);
+  const wrap=$("decades");
+  ["all",...decs].forEach(d=>{
+    const b=el("button","chip"+(d===decade?" on":""), d==="all"?"All":d+"s");
+    b.onclick=()=>{decade=d; [...wrap.children].forEach(c=>c.classList.remove("on")); b.classList.add("on"); render();};
+    wrap.appendChild(b);
+  });
+}
+
+function card(en){
+  const p=parse(en.died);
+  const c=el("article","card");
+  const dt=el("div","date");
+  dt.append(el("div","m",MONTHS[p.m-1]), el("div","d",String(p.d)), el("div","y",String(p.y)));
+  const body=el("div","body");
+
+  const top=el("div","top");
+  const who=el("div");
+  who.append(el("h3","name",en.name), el("div","life",`${parse(en.born).y} – ${p.y} · Died at ${en.age}`));
+  top.append(who);
+  if(isNew(en)) top.append(el("span","badge","Freshly departed"));
+  body.append(top);
+
+  const fg=el("div","fg");
+  fg.append(el("div","lbl","The Family Guy connection"), el("div","ep",epLabel(en)), el("div","role",en.role));
+  body.append(fg);
+
+  const q=quipOf(en);
+  const qn=el("div","quip"+(q?"":" empty"), q?q:"No quip yet. Hit “Add quip” to write one.");
+  body.append(qn);
+
+  const cl=CLIPS[en.name];
+  if(cl && EMBED){
+    const v=el("div","video"); const f=document.createElement("iframe");
+    f.src="https://clip.cafe/e/"+(cl.id||cl.slug); f.loading="lazy"; f.allowFullscreen=true;
+    f.title=en.name+" on Family Guy"; v.append(f); body.append(v);
+  }
+  if(cl) body.append(el("div","clipnote","\u25B6 Clip: "+cl.note));
+
+  const act=el("div","actions");
+  const watch=el("a","btn primary", cl ? (EMBED?"Open on Clip.Cafe ↗":"▶ Watch the clip") : "▶ Find the scene");
+  watch.href= cl ? "https://clip.cafe/family-guy-1999/"+cl.slug+"/" : ytSearch(en);
+  watch.target="_blank"; watch.rel="noopener noreferrer";
+  const edit=el("button","btn", q?"Edit quip":"Add quip");
+  const obit=el("a","btn","Obituary ↗");
+  obit.href="https://en.wikipedia.org/wiki/"+en.wiki; obit.target="_blank"; obit.rel="noopener noreferrer";
+  act.append(watch,edit,obit);
+  body.append(act);
+
+  edit.onclick=()=>{
+    if(body.querySelector(".quip-edit")) return;
+    const ta=document.createElement("textarea"); ta.className="quip-edit"; ta.value=quipOf(en);
+    ta.placeholder="Write your quip…";
+    const save=el("button","btn primary","Save"); const cancel=el("button","btn","Cancel");
+    const row=el("div","actions"); row.append(save,cancel);
+    qn.replaceWith(ta); act.replaceWith(row); ta.focus();
+    save.onclick=()=>{ saved[en.name]=ta.value.trim(); persist(); render(); };
+    cancel.onclick=()=>render();
+  };
+
+  c.append(dt,body);
+  return c;
+}
+
+function render(){
+  const term=$("q").value.trim().toLowerCase();
+  const dir=$("sort").value;
+  let list=ENTRIES.filter(en=>{
+    if(decade!=="all" && Math.floor(parse(en.died).y/10)*10!==decade) return false;
+    if(!term) return true;
+    return [en.name,en.ep,en.role,quipOf(en)].join(" ").toLowerCase().includes(term);
+  }).sort((a,b)=> dir==="new" ? b.died.localeCompare(a.died) : a.died.localeCompare(b.died));
+
+  const feed=$("feed"); feed.textContent="";
+  if(!list.length){ feed.append(el("div","empty-state","Nobody matches that. Yet.")); }
+  let year=null, group=null;
+  list.forEach(en=>{
+    const y=parse(en.died).y;
+    if(y!==year){
+      year=y;
+      const h=el("div","yearhead"); const n=list.filter(x=>parse(x.died).y===y).length;
+      h.append(el("h2",null,String(y)), document.createElement("hr"), el("span",null, n+(n===1?" exit":" exits")));
+      feed.append(h);
+    }
+    feed.append(card(en));
+  });
+
+  $("sCount").textContent=ENTRIES.length;
+  const latest=[...ENTRIES].sort((a,b)=>b.died.localeCompare(a.died))[0];
+  $("sLatest").textContent=latest.name.split(" ").slice(-1)[0];
+  $("sClips").textContent=ENTRIES.filter(e=>CLIPS[e.name]).length;
+  $("sQuips").textContent=ENTRIES.filter(e=>quipOf(e)).length;
+}
+
+$("q").addEventListener("input",render);
+$("sort").addEventListener("change",render);
+buildDecades(); render();
+</script>
+</body>
+</html>
