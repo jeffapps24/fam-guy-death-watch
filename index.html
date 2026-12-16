@@ -366,6 +366,7 @@ const ENTRIES = [
 
 /* Clip.Cafe scenes, checked against each clip's transcript */
 const CLIPS = {
+  "Eric Dane":         {yarn:"ebc2c15a-7a64-4c04-a1e3-b518e623498d", note:"Eric Dane calls out the guys' fake Last Ship caps. From \u201cVeteran Guy\u201d (S16 E14)"},
   "Lee Majors":        {cafe:"427261", slug:"peter-i-didnt-say-that", note:"\u201cWomen are things.\u201d From \u201cRunning Mates\u201d (S2 E10)"},
   "Patrick Stewart":   {yt:"XX--ggBxu0o", note:"Stewie and the Next Generation crew. From \u201cNot All Dogs Go to Heaven\u201d (S7 E11)"},
   "George Wendt":      {yt:"M4XBJ33UvxI", note:"A Cheers gag featuring Norm"},
@@ -552,7 +553,7 @@ function card(en){
   body.append(qn);
 
   const cl=CLIPS[en.name];
-  const clipPage = cl ? (cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : "https://clip.cafe/family-guy-1999/"+(cl.mp4||cl.slug)+"/") : null;
+  const clipPage = cl ? (cl.yt ? "https://www.youtube.com/watch?v="+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/"+cl.yarn : "https://clip.cafe/family-guy-1999/"+(cl.mp4||cl.slug)+"/") : null;
   if(cl && EMBED){
     const v=el("div","video");
     if(cl.mp4){
@@ -563,7 +564,7 @@ function card(en){
       v.append(vid);
     } else {
       const f=document.createElement("iframe");
-      f.src = cl.yt ? "https://www.youtube-nocookie.com/embed/"+cl.yt : "https://clip.cafe/e/"+cl.cafe;
+      f.src = cl.yt ? "https://www.youtube-nocookie.com/embed/"+cl.yt : cl.yarn ? "https://getyarn.io/yarn-clip/embed/"+cl.yarn+"?autoplay=false&responsive=true" : "https://clip.cafe/e/"+cl.cafe;
       f.loading="lazy"; f.allowFullscreen=true;
       f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";
       f.title=en.name+" on Family Guy"; v.append(f);
