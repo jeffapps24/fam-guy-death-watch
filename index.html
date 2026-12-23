@@ -130,6 +130,7 @@
 <script>
 /* Each entry: name, born, died (YYYY-MM-DD), age, ep title, season, episode, role, quip, clip (YouTube video id, optional), wiki slug */
 const ENTRIES = [
+  {name:"Clint Eastwood", born:"1930-05-31", died:"2026-12-22", age:96, ep:"Herpe, the Love Sore", s:12, e:16, role:"Portrayed in a Western cutaway.", quip:"The Man with No Pulse.", wiki:"Clint_Eastwood"},
   {name:"Frankie Valli", born:"1934-05-03", died:"2026-12-20", age:92, ep:"The \"Oh, What a Night\" montage", role:"His Four Seasons hit \"December, 1963 (Oh, What a Night)\" scores a Family Guy montage. A song credit, not a voice role.", quip:"Walk Like a Man. Six men will take it from here.", wiki:"Frankie_Valli"},
   {name:"Lee Majors", born:"1939-04-23", died:"2026-12-12", age:87, ep:"Running Mates", s:2, e:10, role:"Himself, in a vintage classroom film", quip:"Gentlemen, we can rebuild him. The funeral director disagrees.", wiki:"Lee_Majors"},
   {name:"Patrick Stewart", born:"1940-07-13", died:"2026-10-28", age:86, ep:"Not All Dogs Go to Heaven", s:7, e:11, role:"Himself, with the Next Generation crew. Also narrated \"Vestigial Peter\" (S12 E2).", quip:"The final frontier apparently has a one-way transporter.", wiki:"Patrick_Stewart"},
@@ -331,6 +332,7 @@ const ENTRIES = [
 
 /* Clip.Cafe scenes, checked against each clip's transcript */
 const CLIPS = {
+  "Clint Eastwood": {yarn:"4640fdc4-0d5c-4b40-83a5-4ae74f4b31fa", note:"\u201cEw! What's Clint Eastwood doing with that Indian chief?\u201d From \u201cHerpe, the Love Sore\u201d (S12 E16)"},
   "Frankie Valli": {yt:"RTmC0Ml3tMI", note:"The \u201cOh, What a Night\u201d montage"},
   "Eric Dane":         {yarn:"ebc2c15a-7a64-4c04-a1e3-b518e623498d", note:"Eric Dane calls out the guys' fake Last Ship caps. From \u201cVeteran Guy\u201d (S16 E14)"},
   "Barney Frank": {yt:"14yaZlaMtaQ", note:"Rush Limbaugh and John McCain unmask the mummy: \u201cIt's old man Barney Frank!\u201d From \u201cExcellence in Broadcasting\u201d (S9 E2)"},
@@ -632,7 +634,6 @@ function card(en){
 const WATCH = [
   {name:"Dick Van Dyke", born:"1925-12-13", why:"Turned 101 on December 13, 2026.", ep:"And Then There Were Fewer", s:9, e:1, role:"Name-checked in the murder-mystery premiere.", wiki:"Dick_Van_Dyke", clip:{yarn:"94fdeb73-2397-48b0-8bf7-7e4c1c29158d", note:"\u201cOh, uh, uh, that's Dick Van Dyke.\u201d From \u201cAnd Then There Were Fewer\u201d (S9 E1)"}},
   {name:"Mel Brooks", born:"1926-06-28", why:"Turned 100 in June 2026.", ep:"The King Is Dead", s:2, e:7, role:"Credited alongside Andrew Lloyd Webber as a musical-theater great.", wiki:"Mel_Brooks", clip:{yarn:"51448de8-afdf-463a-a1fc-a025617c7325", note:"\u201cAndrew Lloyd Webber and, of course, Mel Brooks.\u201d From \u201cThe King Is Dead\u201d (S2 E7)"}},
-  {name:"Clint Eastwood", born:"1930-05-31", why:"96, and retired from film in 2026, according to his son.", ep:"Herpe, the Love Sore", s:12, e:16, role:"A Western cutaway that goes somewhere Josey Wales never did.", wiki:"Clint_Eastwood", clip:{yarn:"4640fdc4-0d5c-4b40-83a5-4ae74f4b31fa", note:"\u201cEw! What's Clint Eastwood doing with that Indian chief?\u201d From \u201cHerpe, the Love Sore\u201d (S12 E16)"}},
   {name:"William Shatner", born:"1931-03-22", why:"95, and revealed in 2026 that he had beaten stage 4 cancer.", ep:"I Never Met the Dead Man", s:1, e:2, role:"Peter ran him over while driving.", wiki:"William_Shatner", clip:{yarn:"89c7a978-8254-49ee-b664-301d1b392643", note:"\u201cHi. I'm William Shatner. My car broke down...\u201d From \u201cI Never Met the Dead Man\u201d (S1 E2)"}},
   {name:"Jack Nicholson", born:"1937-04-22", why:"89, and rarely seen in public.", ep:"Brian Does Hollywood", s:3, e:2, role:"Left Brian a voicemail.", wiki:"Jack_Nicholson", clip:{yarn:"ff27fe98-6ae6-40a2-b6db-1c126d85ffb5", note:"\u201cThis is a message for Brian. This is Jack Nicholson.\u201d From \u201cBrian Does Hollywood\u201d (S3 E2)"}},
   {name:"Morgan Freeman", born:"1937-06-01", why:"89, and says he won't retire.", ep:"Ready, Willing, and Disabled", s:3, e:15, role:"The answer to who the teenagers like.", wiki:"Morgan_Freeman", clip:{yarn:"f75e2e87-81da-48c0-a294-691d3ce08e0e", note:"\u201cWho the devil do the teenagers like? Morgan Freeman.\u201d From \u201cReady, Willing, and Disabled\u201d (S3 E15)"}},
