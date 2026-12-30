@@ -97,7 +97,7 @@
   .alerts{position:fixed;inset:46px 12px auto auto;margin:0;width:min(390px,100% - 24px);max-height:calc(100dvh - 60px);padding:18px;background:var(--panel);color:var(--ink);border:1px solid #46454d;border-radius:12px;text-align:left;box-shadow:0 10px 44px #000a}
   .alerts strong{color:var(--gold);font-size:17px}
   .alerts p{font-size:13px;line-height:1.5;margin:4px 0 0;color:#ccc9d0}
-  .alerts form{margin-top:12px;display:flex;gap:6px}
+  .alerts form{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}.alerts form input[type=email]{flex:1}.alerts [data-nitro-message]{flex:0 0 100%;margin:4px 0 0}.alerts button:disabled{opacity:.55;cursor:wait}
   .alerts input,.alerts button{border-radius:7px;padding:11px;font:inherit}
   .alerts input{background:var(--bg);border:1px solid #686771;color:var(--ink);min-width:0;width:100%}
   .alerts button{background:var(--gold);color:var(--bg);border:0;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
@@ -123,13 +123,17 @@
     <section id="signup" popover class="alerts" aria-labelledby="alerts-title">
       <div>
         <strong id="alerts-title">We’ll tell you before the body’s cold.</strong>
-        <p id="alerts-info">New death alerts only. Confirm via Groups.io. Unsubscribe anytime.</p>
+        <p id="alerts-info">New death alerts only. No spam. Unsubscribe anytime.</p>
       </div>
-      <form action="https://groups.io/g/familyguydeathwatch/signup?u=2877505489622930096" target="_blank" rel="noopener" method="post" aria-label="Email alerts" aria-describedby="alerts-info">
+      <form data-nitro-form data-list-id="15687" method="post" aria-label="Email alerts" aria-describedby="alerts-info">
         <input type="email" name="email" aria-label="Email address" placeholder="nextofkin@example.com" autocomplete="email" required>
-        <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_2877505489622930096" tabindex="-1" autocomplete="off" value=""></div>
-        <button type="submit" name="subscribe" value="Subscribe">Subscribe</button>
+        <!-- Honeypot: leave hidden, do not remove -->
+        <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button type="submit" id="alerts-submit" disabled>Subscribe</button>
+        <p data-nitro-message hidden role="status" aria-live="polite"></p>
       </form>
+      <noscript><p>Enable JavaScript to subscribe.</p></noscript>
+      <script src="https://api.nitrosend.com/nitrosend-forms.js" data-public-key="wpkey_live_f715371ff281f79493ab4eb641615dae" defer onload="document.getElementById('alerts-submit').disabled=false" onerror="const m=document.querySelector('[data-nitro-message]');m.textContent='Signup is temporarily unavailable. Please try again later.';m.hidden=false"></script>
     </section>
   </div>
 </header>
