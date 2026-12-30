@@ -25,7 +25,6 @@
      font-size:clamp(44px,9vw,92px);line-height:.92;margin:12px 0 10px;color:var(--gold)}
   h1 span{color:var(--ink)}
   .tag{font-family:'Playfair Display',serif;font-style:italic;color:#cfcbbf;font-size:clamp(16px,2.4vw,20px);margin:0}
-  #incident{margin:12px 0 0;color:var(--gold);font-size:14px}
   .stats{display:flex;justify-content:center;gap:28px;margin-top:22px;flex-wrap:wrap}
   .stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--ink)}
   .stat small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -83,6 +82,10 @@
   .empty-state{text-align:center;color:var(--muted);padding:60px 0}
   footer{text-align:center;color:#6d6b74;font-size:12px;padding:30px 20px 50px;border-top:1px solid var(--line);line-height:1.7}
 
+  @media (max-width:520px){
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px}
+    .stat small{letter-spacing:.1em}
+  }
   @media (max-width:600px){
     .card{grid-template-columns:1fr}
     .date{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;gap:10px;align-items:baseline;justify-content:flex-start;padding:12px 18px}
@@ -111,11 +114,10 @@
     <div class="kicker">Quahog’s unofficial coroner</div>
     <h1>FAMILY GUY <span>DEATH WATCH</span></h1>
     <p class="tag">We started this as a watch list. It’s going well.</p>
-    <p id="incident"></p>
     <div class="stats">
       <div class="stat"><b id="sCount">0</b><small>Dead</small></div>
       <div class="stat"><b id="sLatest">—</b><small>Latest</small></div>
-      <div class="stat"><b id="sClips">0</b><small>With clips</small></div>
+      <div class="stat"><b id="sDays">0</b><small id="daysLabel">Days since last death</small></div>
       <div class="stat" style="display:none"><b id="sQuips">0</b><small>With quips</small></div>
       <div class="stat"><b id="sWatch">0</b><small>Pending</small></div>
     </div>
@@ -568,9 +570,20 @@ const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov",
 const quipOf=en=>en.quip||"";
 const latest=[...ENTRIES].sort((a,b)=>b.died.localeCompare(a.died))[0];
 const easternDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+const easternDay=now=>Date.parse(easternDate.format(now))/86400000;
+let today=easternDay(new Date());
+const daysSince=date=>today-Date.parse(date)/86400000;
 function updateIncident(now=new Date()){
-  const days=Math.max(0,(Date.parse(easternDate.format(now))-Date.parse(latest.died))/86400000);
-  $("incident").textContent="It’s been "+days+(days===1?" day":" days")+" since our last incident.";
+  const day=easternDay(now);
+  if(today!==day){
+    today=day;
+    document.querySelectorAll("[data-warm-date]").forEach(badge=>{
+      if(!isNew({died:badge.dataset.warmDate})) badge.remove();
+    });
+  }
+  const days=Math.max(0,daysSince(latest.died));
+  $("sDays").textContent=days;
+  $("daysLabel").textContent=(days===1?"Day":"Days")+" since last death";
 }
 
 const entryId=en=>en.name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -601,7 +614,10 @@ const parse=d=>{const [y,m,dd]=d.split("-").map(Number); return {y,m,d:dd};};
 const longDate=d=>{const p=parse(d); return MONTHS[p.m-1]+" "+p.d+", "+p.y;};
 const epLabel=en=> en.s ? `S${en.s} E${en.e} · "${en.ep}"` : en.ep;
 const ytSearch=en=>"https://www.youtube.com/results?search_query="+encodeURIComponent(`Family Guy ${en.name} ${en.s?en.ep:""}`.trim());
-const isNew=en=>{const days=(Date.now()-new Date(en.died+"T12:00:00").getTime())/864e5; return days<=60;};
+const isNew=en=>{
+  const days=daysSince(en.died);
+  return days>=0 && days<14;
+};
 
 function buildDecades(){
   const decs=[...new Set(ENTRIES.map(e=>Math.floor(parse(e.died).y/10)*10))].sort((a,b)=>b-a);
@@ -624,7 +640,11 @@ function card(en){
   const who=el("div");
   who.append(el("h3","name",en.name), el("div","life",`${parse(en.born).y} – ${p.y}`+(en.age!=null?` · Died at ${en.age}`:"")));
   top.append(who);
-  if(isNew(en)) top.append(el("span","badge","Still warm"));
+  if(isNew(en)){
+    const badge=el("span","badge","Still warm");
+    badge.dataset.warmDate=en.died;
+    top.append(badge);
+  }
   body.append(top);
 
   const fg=el("div","fg");
@@ -779,7 +799,6 @@ function render(focusEntry=false){
 
   $("sCount").textContent=ENTRIES.length;
   $("sLatest").textContent=latest.name.split(" ").slice(-1)[0];
-  $("sClips").textContent=ENTRIES.filter(e=>CLIPS[e.name]).length;
   $("sQuips").textContent=ENTRIES.filter(e=>quipOf(e)).length;
   $("sWatch").textContent=WATCH.length;
 }
