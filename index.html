@@ -17,7 +17,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
   a{color:inherit}
-  header{border-bottom:1px solid var(--line);background:
+  header{position:relative;border-bottom:1px solid var(--line);background:
     radial-gradient(1200px 300px at 50% -80px,#2b2516 0%,transparent 70%)}
   .mast{max-width:980px;margin:0 auto;padding:44px 20px 26px;text-align:center}
   .kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
@@ -92,15 +92,17 @@
     .name{font-size:22px}
   }
 
-  .alerts{margin:22px auto 0;max-width:720px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:16px;text-align:left}
+  .subscribe-link{position:absolute;right:12px;top:4px;display:flex;align-items:center;gap:6px;padding:10px 8px;color:#b8b5ae;background:transparent;border:none;font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+  .subscribe-link:hover,.subscribe-link:focus-visible,.subscribe-link:has(+ .alerts:popover-open){color:var(--gold)}
+  .alerts{position:fixed;inset:46px 12px auto auto;margin:0;width:min(390px,100vw - 24px);max-height:calc(100dvh - 60px);padding:18px;background:var(--panel);color:var(--ink);border:1px solid #46454d;border-radius:12px;text-align:left;box-shadow:0 10px 44px #000a}
   .alerts strong{color:var(--gold);font-size:17px}
   .alerts p{font-size:13px;line-height:1.5;margin:4px 0 0;color:#ccc9d0}
-  .alerts form{flex:1 0 315px;display:flex;gap:6px}
+  .alerts form{margin-top:12px;display:flex;gap:6px}
   .alerts input,.alerts button{border-radius:7px;padding:11px;font:inherit}
   .alerts input{background:var(--bg);border:1px solid #686771;color:var(--ink);min-width:0;width:100%}
   .alerts button{background:var(--gold);color:var(--bg);border:0;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
   .alerts button:hover{background:#ffda85}
-  @media(max-width:740px){.alerts{display:block;max-width:440px}.alerts form{margin-top:12px}}
+  @media(max-width:600px){.mast{padding-top:48px}.subscribe-link{right:6px}.alerts input{font-size:16px}}
   @media(max-width:370px){.alerts form{flex-direction:column}}
 </style>
 </head>
@@ -117,7 +119,8 @@
       <div class="stat" style="display:none"><b id="sQuips">0</b><small>With quips</small></div>
       <div class="stat"><b id="sWatch">0</b><small>Pending</small></div>
     </div>
-    <section class="alerts" aria-labelledby="alerts-title">
+    <button class="subscribe-link" popovertarget="signup"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="2"/><path d="M2 5l8 6 8-6"/></svg>Subscribe</button>
+    <section id="signup" popover class="alerts" aria-labelledby="alerts-title">
       <div>
         <strong id="alerts-title">We’ll tell you before the body’s cold.</strong>
         <p id="alerts-info">New death alerts only. Confirm via Groups.io. Unsubscribe anytime.</p>
