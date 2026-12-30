@@ -25,6 +25,7 @@
      font-size:clamp(44px,9vw,92px);line-height:.92;margin:12px 0 10px;color:var(--gold)}
   h1 span{color:var(--ink)}
   .tag{font-family:'Playfair Display',serif;font-style:italic;color:#cfcbbf;font-size:clamp(16px,2.4vw,20px);margin:0}
+  #incident{margin:12px 0 0;color:var(--gold);font-size:14px}
   .stats{display:flex;justify-content:center;gap:28px;margin-top:22px;flex-wrap:wrap}
   .stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--ink)}
   .stat small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -65,8 +66,6 @@
 
   .quip{margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;line-height:1.35;color:var(--ink)}
   .quip.empty{font-family:Inter,sans-serif;font-style:normal;font-size:14px;color:var(--muted)}
-  .quip-edit{width:100%;margin-top:12px;background:var(--panel2);border:1px solid var(--gold);color:var(--ink);
-       border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;min-height:64px}
 
   .video{margin-top:14px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
   .video iframe,.video video{width:100%;height:100%;border:0;display:block;background:#000}
@@ -112,6 +111,7 @@
     <div class="kicker">Quahog’s unofficial coroner</div>
     <h1>FAMILY GUY <span>DEATH WATCH</span></h1>
     <p class="tag">We started this as a watch list. It’s going well.</p>
+    <p id="incident"></p>
     <div class="stats">
       <div class="stat"><b id="sCount">0</b><small>Dead</small></div>
       <div class="stat"><b id="sLatest">—</b><small>Latest</small></div>
@@ -564,10 +564,35 @@ const CLIPS = {
 const EMBED = window.FGDW_EMBED === true; /* true only where the host allows outside video players */
 
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const LS_KEY="fgdw-quips-v1";
-let saved={}; try{ saved=JSON.parse(localStorage.getItem(LS_KEY)||"{}") }catch(e){ saved={} }
-const persist=()=>{ try{ localStorage.setItem(LS_KEY,JSON.stringify(saved)) }catch(e){} };
-const quipOf=en=> (saved[en.name]!==undefined ? saved[en.name] : (en.quip||""));
+
+const quipOf=en=>en.quip||"";
+const latest=[...ENTRIES].sort((a,b)=>b.died.localeCompare(a.died))[0];
+const easternDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+function updateIncident(now=new Date()){
+  const days=Math.max(0,(Date.parse(easternDate.format(now))-Date.parse(latest.died))/86400000);
+  $("incident").textContent="It’s been "+days+(days===1?" day":" days")+" since our last incident.";
+}
+
+const entryId=en=>en.name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const archiveTitle=document.title;
+let sharedEntry=ENTRIES.find(en=>entryId(en)===new URLSearchParams(location.search).get("entry"));
+async function shareEntry(en,button){
+  const link=new URL(location.pathname,location.origin);
+  link.searchParams.set("entry",entryId(en));
+  const text=[en.name,quipOf(en)].filter(Boolean).join("\n");
+  if(navigator.share){
+    try{
+      await navigator.share({title:en.name+" · "+archiveTitle,text,url:link.href});
+      return;
+    }catch(err){ if(err.name==="AbortError") return; }
+  }
+  const message=text+"\n"+link.href;
+  try{
+    await navigator.clipboard.writeText(message);
+    button.textContent="Copied!";
+    setTimeout(()=>button.textContent="Share",2200);
+  }catch(err){ window.prompt("Copy this entry to share it",message); }
+}
 
 let decade="all";
 const $=id=>document.getElementById(id);
@@ -641,7 +666,9 @@ function card(en){
   const watch=el("a","btn primary", cl ? (EMBED?"Open clip in new tab ↗":"▶ Watch the clip") : "▶ Find the scene");
   watch.href= cl ? clipPage : ytSearch(en);
   watch.target="_blank"; watch.rel="noopener noreferrer";
-  const edit=el("button","btn", q?"Edit quip":"Add quip");
+  const share=el("button","btn","Share");
+  share.setAttribute("aria-label","Share "+en.name);
+  share.onclick=()=>shareEntry(en,share);
   const obit=el("a","btn","Life story ↗");
   obit.href="https://en.wikipedia.org/wiki/"+en.wiki; obit.target="_blank"; obit.rel="noopener noreferrer";
   const full=el("a","btn","Search YouTube ↗"); full.href=ytSearch(en); full.target="_blank"; full.rel="noopener noreferrer";
@@ -652,19 +679,8 @@ function card(en){
   }
   if(cl && cl.yarn) act.append(full);
   act.append(obit);
-  act.append(edit);
+  act.append(share);
   body.append(act);
-
-  edit.onclick=()=>{
-    if(body.querySelector(".quip-edit")) return;
-    const ta=document.createElement("textarea"); ta.className="quip-edit"; ta.value=quipOf(en);
-    ta.placeholder="Keep it short. They did.";
-    const save=el("button","btn primary","Save"); const cancel=el("button","btn","Cancel");
-    const row=el("div","actions"); row.append(save,cancel);
-    qn.replaceWith(ta); act.replaceWith(row); ta.focus();
-    save.onclick=()=>{ saved[en.name]=ta.value.trim(); persist(); render(); };
-    cancel.onclick=()=>render();
-  };
 
   c.append(dt,body);
   return c;
@@ -724,17 +740,30 @@ function setMode(m){
   render();
 }
 
-function render(){
+function render(focusEntry=false){
+  if(sharedEntry && focusEntry!==true){
+    sharedEntry=null;
+    const url=new URL(location.href);
+    url.searchParams.delete("entry");
+    history.replaceState(null,"",url);
+    document.title=archiveTitle;
+  }
   if(mode==="watch"){ renderWatch(); $("sWatch").textContent=WATCH.length; return; }
   const term=$("q").value.trim().toLowerCase();
   const dir=$("sort").value;
-  let list=ENTRIES.filter(en=>{
+  let list=sharedEntry ? [sharedEntry] : ENTRIES.filter(en=>{
     if(decade!=="all" && Math.floor(parse(en.died).y/10)*10!==decade) return false;
     if(!term) return true;
     return [en.name,en.ep,en.role,quipOf(en)].join(" ").toLowerCase().includes(term);
   }).sort((a,b)=> dir==="new" ? b.died.localeCompare(a.died) : a.died.localeCompare(b.died));
 
   const feed=$("feed"); feed.textContent="";
+  if(sharedEntry){
+    document.title=sharedEntry.name+" · "+archiveTitle;
+    const back=el("button","btn","← View all deaths");
+    back.onclick=()=>render();
+    feed.append(back);
+  }
   if(!list.length){ feed.append(el("div","empty-state","No results. Give it time.")); }
   let year=null, group=null;
   list.forEach(en=>{
@@ -749,7 +778,6 @@ function render(){
   });
 
   $("sCount").textContent=ENTRIES.length;
-  const latest=[...ENTRIES].sort((a,b)=>b.died.localeCompare(a.died))[0];
   $("sLatest").textContent=latest.name.split(" ").slice(-1)[0];
   $("sClips").textContent=ENTRIES.filter(e=>CLIPS[e.name]).length;
   $("sQuips").textContent=ENTRIES.filter(e=>quipOf(e)).length;
@@ -759,7 +787,10 @@ function render(){
 $("q").addEventListener("input",render);
 $("sort").addEventListener("change",render);
 $("tDead").onclick=()=>setMode("dead"); $("tWatch").onclick=()=>setMode("watch");
-buildDecades(); render();
+updateIncident();
+setInterval(()=>updateIncident(),30000);
+document.addEventListener("visibilitychange",()=>updateIncident());
+buildDecades(); render(true);
 </script>
 </body>
 </html>
