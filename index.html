@@ -91,6 +91,17 @@
     .body{padding:16px 18px}
     .name{font-size:22px}
   }
+
+  .alerts{margin:22px auto 0;max-width:720px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:16px;text-align:left}
+  .alerts strong{color:var(--gold);font-size:17px}
+  .alerts p{font-size:13px;line-height:1.5;margin:4px 0 0;color:#ccc9d0}
+  .alerts form{flex:1 0 315px;display:flex;gap:6px}
+  .alerts input,.alerts button{border-radius:7px;padding:11px;font:inherit}
+  .alerts input{background:var(--bg);border:1px solid #686771;color:var(--ink);min-width:0;width:100%}
+  .alerts button{background:var(--gold);color:var(--bg);border:0;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
+  .alerts button:hover{background:#ffda85}
+  @media(max-width:740px){.alerts{display:block;max-width:440px}.alerts form{margin-top:12px}}
+  @media(max-width:370px){.alerts form{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -106,6 +117,17 @@
       <div class="stat" style="display:none"><b id="sQuips">0</b><small>With quips</small></div>
       <div class="stat"><b id="sWatch">0</b><small>On watch</small></div>
     </div>
+    <section class="alerts" aria-labelledby="alerts-title">
+      <div>
+        <strong id="alerts-title">Get Death Watch emails</strong>
+        <p id="alerts-info">Only new deaths, with the joke and a clip when available. Confirm by email through Groups.io. Unsubscribe anytime.</p>
+      </div>
+      <form action="https://groups.io/g/familyguydeathwatch/signup?u=2877505489622930096" target="_blank" rel="noopener" method="post" aria-label="Email alerts" aria-describedby="alerts-info">
+        <input type="email" name="email" aria-label="Email address" placeholder="you@example.com" autocomplete="email" required>
+        <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_2877505489622930096" tabindex="-1" autocomplete="off" value=""></div>
+        <button type="submit" name="subscribe" value="Subscribe">Subscribe</button>
+      </form>
+    </section>
   </div>
 </header>
 
