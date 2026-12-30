@@ -12,7 +12,8 @@ These instructions apply to Claude, ChatGPT and Codex. Keep AGENTS.md and CLAUDE
 
 - Cover deaths since the 1999 premiere. Include verified guest roles, portrayals, impersonations, cutaways and named references. Check aliases and both lists before adding a person. Show newest deaths first.
 - Confirm the death, date and age with reliable reporting or an official statement. Verify the Family Guy connection independently. Include episode and scene details where available. Keep source links. Leave uncertain claims unpublished.
-- Write one short, dark, celebrity-specific joke. Aim for a delayed punchline like the Alex Trebek entry. Skip generic death puns and explanations.
+- ChatGPT (including Codex) writes and revises all quips for the website and email alerts. Claude should preserve existing quips verbatim and list any missing quips or suggested reviews by celebrity name in its handoff to Jeff. Leave new quips blank for ChatGPT and keep placeholders off the public site.
+- ChatGPT should write one short, dark, celebrity-specific joke. Aim for a delayed punchline like the Alex Trebek entry. Skip generic death puns and explanations.
 - Prefer an exact playable Clip.Cafe embed. Use Yarn or YouTube when they offer a better match. Check the scene, playback and direct fallback link. Flag missing or blocked clips honestly. Never invent IDs or count a search page as a playable clip.
 
 ## Avoid duplicate alerts
