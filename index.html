@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Family Guy Death Watch</title>
-<meta name="claude:search" content="A dark-themed fan archive of celebrities who guest-starred on Family Guy and have since died, newest first. Each card shows the death date, the episode and role, a quip you can write, and a link to find the scene. Search, sort and filter by decade. Like an obituary feed or celebrity death tracker.">
+<meta name="claude:search" content="A dark-themed fan archive of celebrities who guest-starred on Family Guy and have since died, newest first. Each card shows the death date, the episode and role, a quip you can write, and a link to find the scene. Search and sort. Like an obituary feed or celebrity death tracker.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -34,10 +34,6 @@
   input[type=search],select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
      border-radius:10px;padding:11px 13px;font:inherit;font-size:15px}
   input[type=search]{flex:1;min-width:200px}
-  .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
-        padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
-  .chip.on{background:var(--gold);border-color:var(--gold);color:#16130a;font-weight:600}
 
   main{max-width:980px;margin:0 auto;padding:26px 20px 60px}
   .yearhead{display:flex;align-items:center;gap:14px;margin:34px 0 14px}
@@ -147,7 +143,6 @@
     <option value="new">Freshest first</option>
     <option value="old">Coldest first</option>
   </select>
-  <div class="chips" id="decades"></div>
 </div></div>
 
 <main id="feed"></main>
@@ -607,7 +602,6 @@ async function shareEntry(en,button){
   }catch(err){ window.prompt("Copy this entry to share it",message); }
 }
 
-let decade="all";
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n;};
 const parse=d=>{const [y,m,dd]=d.split("-").map(Number); return {y,m,d:dd};};
@@ -618,16 +612,6 @@ const isNew=en=>{
   const days=daysSince(en.died);
   return days>=0 && days<14;
 };
-
-function buildDecades(){
-  const decs=[...new Set(ENTRIES.map(e=>Math.floor(parse(e.died).y/10)*10))].sort((a,b)=>b-a);
-  const wrap=$("decades");
-  ["all",...decs].forEach(d=>{
-    const b=el("button","chip"+(d===decade?" on":""), d==="all"?"All":d+"s");
-    b.onclick=()=>{decade=d; [...wrap.children].forEach(c=>c.classList.remove("on")); b.classList.add("on"); render();};
-    wrap.appendChild(b);
-  });
-}
 
 function card(en){
   const p=parse(en.died);
@@ -755,7 +739,7 @@ function renderWatch(){
 }
 function setMode(m){
   mode=m; $("tDead").classList.toggle("on",m==="dead"); $("tWatch").classList.toggle("on",m==="watch");
-  $("sort").style.display=$("decades").style.display= m==="dead"?"":"none";
+  $("sort").style.display= m==="dead"?"":"none";
   $("q").placeholder= m==="dead" ? "Search names, episodes, characters\u2026" : "Search the watch list\u2026";
   render();
 }
@@ -772,7 +756,6 @@ function render(focusEntry=false){
   const term=$("q").value.trim().toLowerCase();
   const dir=$("sort").value;
   let list=sharedEntry ? [sharedEntry] : ENTRIES.filter(en=>{
-    if(decade!=="all" && Math.floor(parse(en.died).y/10)*10!==decade) return false;
     if(!term) return true;
     return [en.name,en.ep,en.role,quipOf(en)].join(" ").toLowerCase().includes(term);
   }).sort((a,b)=> dir==="new" ? b.died.localeCompare(a.died) : a.died.localeCompare(b.died));
@@ -809,7 +792,7 @@ $("tDead").onclick=()=>setMode("dead"); $("tWatch").onclick=()=>setMode("watch")
 updateIncident();
 setInterval(()=>updateIncident(),30000);
 document.addEventListener("visibilitychange",()=>updateIncident());
-buildDecades(); render(true);
+render(true);
 </script>
 </body>
 </html>
